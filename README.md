@@ -1,6 +1,6 @@
-# CyberStrategy Workbench 🛡️
+# CyberStrategy Workbench
 
-A free, browser-based toolkit for cybersecurity leaders to build strategic plans, map stakeholders, prioritize initiatives, draft policies, and generate executive briefs — all without sending a single byte to a server.
+A free, browser-based toolkit for cybersecurity leaders to build strategic plans, map stakeholders, prioritize initiatives, draft policies, and generate executive briefs, all without sending a single byte to a server.
 
 **[→ Launch the Tool](https://SiteQ8.github.io/cyberstrategy-workbench/)**
 
@@ -20,12 +20,12 @@ A free, browser-based toolkit for cybersecurity leaders to build strategic plans
 
 ## Included Policy Templates
 
-- 🔍 Vulnerability Management
-- ☁️ Cloud Security
-- 🤖 AI Security
-- 🔑 Access Control
-- 🚨 Incident Response
-- 🗄️ Data Classification
+- Vulnerability Management
+- Cloud Security
+- AI Security
+- Access Control
+- Incident Response
+- Data Classification
 
 ---
 
@@ -34,7 +34,7 @@ A free, browser-based toolkit for cybersecurity leaders to build strategic plans
 1. **Fork or clone** this repository
 2. Go to **Settings → Pages**
 3. Under *Source*, select `main` branch and `/ (root)` folder
-4. Click **Save** — your tool will be live at `https://[username].github.io/[repo-name]/`
+4. Click **Save**: your tool will be live at `https://[username].github.io/[repo-name]/`
 
 No build step. No dependencies. No backend. Just open `index.html`.
 
@@ -55,10 +55,10 @@ python3 -m http.server 8080
 
 ## Design Principles
 
-- **100% client-side** — nothing leaves your browser
-- **Zero dependencies** — no npm, no build tools, no frameworks
-- **Single file** — the entire tool is `index.html`
-- **Copy/export** — all generated content can be copied to clipboard or pasted into documents
+- **100% client-side**: nothing leaves your browser
+- **Zero dependencies**: no npm, no build tools, no frameworks
+- **Single file**: the entire tool is `index.html`
+- **Copy/export**: all generated content can be copied to clipboard or pasted into documents
 
 ---
 
@@ -74,5 +74,4 @@ Pull requests welcome. Areas for improvement:
 
 ## License
 
-MIT — use freely, attribution appreciated.
-
+MIT, use freely, attribution appreciated.
