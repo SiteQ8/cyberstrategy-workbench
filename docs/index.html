@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CyberStrategy Workbench</title>
-<meta name="description" content="Worksheets for a security leader: a 90 day plan, a stakeholder map, a roadmap with SWOT, six policy drafts and a one page brief for the board. Everything stays in the browser.">
+<meta name="description" content="Worksheets for a security leader: a 90-day plan, a stakeholder map, a roadmap with SWOT, six policy drafts and a one page brief for the board. Everything stays in the browser.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://siteq8.github.io/cyberstrategy-workbench/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CyberStrategy Workbench">
-<meta property="og:description" content="A 90 day plan, a stakeholder map, a roadmap, policy drafts and a board brief for security leaders.">
+<meta property="og:description" content="A 90-day plan, a stakeholder map, a roadmap, policy drafts and a board brief for security leaders.">
 <meta property="og:url" content="https://siteq8.github.io/cyberstrategy-workbench/">
 <link rel="icon" type="image/svg+xml" href="about/mark.svg">
 <style>
@@ -214,7 +214,7 @@ tr:last-child > * { border-bottom: 0; }
       <a href="https://github.com/SiteQ8/cyberstrategy-workbench">GitHub</a>
     </div>
     <nav class="tabs" aria-label="Worksheets">
-      <button type="button" id="tab-plan" data-view="plan" aria-current="page">90 day plan</button>
+      <button type="button" id="tab-plan" data-view="plan" aria-current="page">90-day plan</button>
       <button type="button" id="tab-people" data-view="people">Stakeholders</button>
       <button type="button" id="tab-road" data-view="road">Roadmap</button>
       <button type="button" id="tab-policy" data-view="policy">Policies</button>
@@ -395,7 +395,7 @@ function put(id, html) {
   document.querySelector(`[data-copy="${id}"]`).disabled = false;
 }
 
-/* ---------- 90 day plan ---------- */
+/* ---------- 90-day plan ---------- */
 const PHASES = [
   { id: 'p1', days: 'Days 1 to 30', name: 'Learn and listen', hints: ['Meet the people you depend on, find your allies, learn what the team can do', 'Read the policies, walk through how work is really done, see where compliance stands', 'List the tools, where they stop covering, and what past incidents showed', 'Learn the reporting lines, read the risk register, ask the board what it expects'] },
   { id: 'p2', days: 'Days 31 to 60', name: 'Assess and align', hints: ['Name the skills you lack and what to do about each', 'Finish the gap analysis, draft the policy set, choose what you will measure', 'Rank the gaps and write the business case for the worst of them', 'Show leadership the first findings and set up a steering committee'] },
@@ -413,7 +413,7 @@ $('make-plan').addEventListener('click', () => {
   }).join('');
   if (!parts) { $('plan-say').textContent = 'Write in at least one box first.'; return; }
   $('plan-say').textContent = '';
-  put('plan-out', `<h2>90 day plan</h2>${head.length ? `<dl>${head.map((x) => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>` : ''}${parts}`);
+  put('plan-out', `<h2>90-day plan</h2>${head.length ? `<dl>${head.map((x) => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>` : ''}${parts}`);
   $('plan-after').hidden = false;
   $('plan-after').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });

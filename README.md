@@ -13,13 +13,13 @@ Five worksheets for whoever leads security in an organization. They run in the b
 
 **[Open the workbench](https://siteq8.github.io/cyberstrategy-workbench/)**
 
-<img src="docs/about/shot-en.webp" width="100%" alt="The 90 day plan: three months across, and people, process, technology and governance down">
+<img src="docs/about/shot-en.webp" width="100%" alt="The 90-day plan: three months across, and people, process, technology and governance down">
 
 ## The worksheets
 
 | Worksheet | What you do in it | What comes out |
 |---|---|---|
-| 90 day plan | Fill twelve boxes: people, process, technology and governance over three months | One page with the boxes you filled |
+| 90-day plan | Fill twelve boxes: people, process, technology and governance over three months | One page with the boxes you filled |
 | Stakeholders | Enter each person with their influence, interest and where they stand today | A map in four parts and a table |
 | Roadmap | Enter initiatives with priority, due quarter and effort, and four SWOT lists | A list sorted by priority |
 | Policies | Choose one of six drafts and enter the organization, owner, scope and review cycle | A policy draft |
