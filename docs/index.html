@@ -127,7 +127,7 @@ textarea { display: block; resize: vertical; line-height: 1.55; }
 .matrix .y, .matrix .x { color: var(--soft); font-size: .875rem; text-align: center; }
 .matrix .y { grid-row: 1 / 3; writing-mode: vertical-rl; transform: rotate(180deg); }
 .matrix .x { grid-column: 2 / 4; padding-top: 4px; }
-.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); }
+.scroll { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); }
 table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
 th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
 thead th { background: var(--wash); font-weight: 600; white-space: nowrap; }
@@ -175,7 +175,15 @@ tr:last-child > * { border-bottom: 0; }
   .plan .cell textarea { min-height: 96px; padding: 4px 0; }
 }
 @media (max-width: 600px) {
-  .tabs button { padding-inline: 14px; }
+  .tabs button { padding-inline: 10px; }
+  .scroll thead { display: none; }
+  .scroll :is(table, tbody, tr, td) { display: block; }
+  .scroll tr { display: grid; gap: 4px; padding: 16px; border-bottom: 1px solid var(--line); }
+  .scroll tr:last-child { border-bottom: 0; }
+  .scroll td { padding: 0; border: 0; }
+  .scroll td:empty { display: none; }
+  .scroll td[data-h]::before { content: attr(data-h) ': '; color: var(--soft); }
+  .scroll .drop { margin-top: 8px; }
   .links { gap: 0 14px; }
   .links a, .links button { font-size: .875rem; }
   .links a[href*='github.com'] { display: none; }
@@ -238,7 +246,7 @@ tr:last-child > * { border-bottom: 0; }
   <section id="view-people" hidden>
     <div class="intro">
       <h1>Who can help, and who can stop you</h1>
-      <p>Add the people your programme depends on. Their influence and interest decide where they stand in the map, and the map tells you how to treat them.</p>
+      <p>Add the people your program depends on. Their influence and interest decide where they stand in the map, and the map tells you how to treat them.</p>
     </div>
     <div class="two">
       <form class="form" id="sh-form">
@@ -285,7 +293,7 @@ tr:last-child > * { border-bottom: 0; }
           <div class="field"><label for="rm-priority">Priority</label><select id="rm-priority"><option value="critical">Critical</option><option value="high" selected>High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
           <div class="field"><label for="rm-timeline">Due</label><select id="rm-timeline"></select></div>
         </div>
-        <div class="field"><label for="rm-effort">Effort</label><select id="rm-effort"><option>under 1 month</option><option>1 to 3 months</option><option>3 to 6 months</option><option>over 6 months</option></select></div>
+        <div class="field"><label for="rm-effort">Effort</label><select id="rm-effort"><option value="under 1 month">Under 1 month</option><option>1 to 3 months</option><option>3 to 6 months</option><option value="over 6 months">Over 6 months</option></select></div>
         <div class="field"><label for="rm-justify">Why it matters to the business</label><input type="text" id="rm-justify" placeholder="Closes the way in used most often"></div>
         <div class="field"><label for="rm-desc">From where to where</label><textarea id="rm-desc" rows="3" placeholder="What exists now, and what will exist after"></textarea></div>
         <button type="submit" class="btn">Add to the roadmap</button>
@@ -337,7 +345,7 @@ tr:last-child > * { border-bottom: 0; }
           <div class="field"><label for="m-mfa">MFA coverage, %</label><input type="number" id="m-mfa" min="0" max="100"></div>
           <div class="field"><label for="m-compliance">Policy compliance, %</label><input type="number" id="m-compliance" min="0" max="100"></div>
           <div class="field"><label for="m-mttd">Time to detect, hours</label><input type="number" id="m-mttd" min="0"></div>
-          <div class="field"><label for="m-training">Training completed, %</label><input type="number" id="m-training" min="0" max="100"></div>
+          <div class="field"><label for="m-training">Training done, %</label><input type="number" id="m-training" min="0" max="100"></div>
         </div>
         <div class="field"><label for="exec-risks">Top risks, separated by commas</label><textarea id="exec-risks" rows="2" placeholder="Ransomware, supplier access, email fraud"></textarea></div>
         <div class="field"><label for="exec-wins">What was achieved</label><textarea id="exec-wins" rows="3"></textarea></div>
@@ -418,7 +426,7 @@ function drawPeople() {
     $('m-' + k).innerHTML = own.map((p) => `<li>${esc(p.name)}</li>`).join('');
   }
   $('sh-table').hidden = !people.length;
-  $('sh-rows').innerHTML = people.map((p) => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.role)}</td><td>${esc(p.dept)}</td><td>${p.influence}</td><td>${p.interest}</td><td>${p.disposition}</td><td>${lines(p.strategy)}</td><td><button type="button" class="drop" data-drop="${p.id}">Remove</button></td></tr>`).join('');
+  $('sh-rows').innerHTML = people.map((p) => `<tr><td><b>${esc(p.name)}</b></td><td data-h="Role">${esc(p.role)}</td><td data-h="Department">${esc(p.dept)}</td><td data-h="Influence">${p.influence}</td><td data-h="Interest">${p.interest}</td><td data-h="Stands today">${p.disposition}</td><td data-h="How to work with them">${lines(p.strategy)}</td><td><button type="button" class="drop" data-drop="${p.id}">Remove</button></td></tr>`).join('');
 }
 let last = 0;
 $('sh-form').addEventListener('submit', (e) => {
@@ -447,7 +455,7 @@ $('rm-timeline').innerHTML = (() => {
 })();
 function drawRoad() {
   $('rm-list').innerHTML = ranked().map((r, i) => `<li><span class="n">${i + 1}</span><div><h2>${esc(r.title)}</h2>
-    <p>${r.priority === 'critical' ? '<mark>Critical</mark>' : r.priority[0].toUpperCase() + r.priority.slice(1)}, ${esc(r.category.toLowerCase().replace(/^ai /, 'AI '))}, due ${esc(r.timeline.replace('Later', 'later'))}, ${esc(r.effort)} of work</p>
+    <p>${r.priority === 'critical' ? '<mark>Critical</mark>' : r.priority[0].toUpperCase() + r.priority.slice(1) + ','} ${esc(r.category.toLowerCase().replace(/^ai /, 'AI '))}, due ${esc(r.timeline.replace('Later', 'later'))}, ${esc(r.effort)} of work</p>
     ${r.desc ? `<p>${lines(r.desc)}</p>` : ''}${r.justify ? `<p>${esc(r.justify)}</p>` : ''}</div><button type="button" class="drop" data-drop="${r.id}">Remove</button></li>`).join('') || '<li><span class="n"></span><p>No initiatives yet. Add the one you would defend first.</p></li>';
 }
 $('rm-form').addEventListener('submit', (e) => {
@@ -486,7 +494,7 @@ const DRAFTS = {
   vuln: { name: 'Vulnerability Management Policy', about: 'Scanning, deadlines for fixing, exceptions', parts: [
     ['Purpose', 'This policy sets the requirements for finding, rating and fixing security vulnerabilities in every information system {org} owns or operates.'],
     ['Scope', '{scope}'],
-    ['Requirements', ['Scan every system at least once a month with approved tools, and critical systems every week.', 'Fix critical vulnerabilities (CVSS 9.0 to 10.0) within 72 hours.', 'Fix high vulnerabilities (CVSS 7.0 to 8.9) within 14 days.', 'Fix medium vulnerabilities (CVSS 4.0 to 6.9) within 30 days.', 'Fix low vulnerabilities (CVSS 0.1 to 3.9) within 90 days.', 'Document every exception, have the CISO accept the risk, and review it each quarter.', 'Hold vendors to the same deadlines through the third-party risk programme.']],
+    ['Requirements', ['Scan every system at least once a month with approved tools, and critical systems every week.', 'Fix critical vulnerabilities (CVSS 9.0 to 10.0) within 72 hours.', 'Fix high vulnerabilities (CVSS 7.0 to 8.9) within 14 days.', 'Fix medium vulnerabilities (CVSS 4.0 to 6.9) within 30 days.', 'Fix low vulnerabilities (CVSS 0.1 to 3.9) within 90 days.', 'Document every exception, have the CISO accept the risk, and review it each quarter.', 'Hold vendors to the same deadlines through the third-party risk program.']],
     ['Roles', ['Policy owner: keeps the policy current and oversees it.', 'Security team: runs the scans and tracks the fixes.', 'System owners: patch within the deadlines.', 'IT operations: installs the patches and keeps the records.']],
     ['Enforcement', 'Breaking this policy may lead to disciplinary action, up to termination. The CISO may isolate or retire a system that misses its deadlines.'],
     ['Review', 'This policy is reviewed {review}, and whenever threats, technology or regulation change.']] },
@@ -509,7 +517,7 @@ const DRAFTS = {
   access: { name: 'Access Control Policy', about: 'Requests, authentication, reviews, leavers', parts: [
     ['Purpose', 'This policy sets the requirements for access to the systems, applications and data of {org}, on the principles of least privilege and need to know.'],
     ['Scope', '{scope}'],
-    ['Granting access', ['Every request is submitted formally, approved by the owner of the resource and carried out by IT or Security.', 'Access follows the role and the business need.', 'Privileged access needs further approval and multi-factor authentication, and is reviewed every quarter.', 'Access for contractors and vendors is limited in scope and time, and is reviewed every month.']],
+    ['Granting access', ['Every request is submitted formally, approved by the owner of the resource and carried out by IT or Security.', 'Access follows the role and the business need.', 'Privileged access needs further approval and multi-factor authentication.', 'Access for contractors and vendors is limited in scope and time, and is reviewed every month.']],
     ['Authentication', ['Multi-factor authentication is required for remote access, cloud systems and privileged accounts.', 'Passwords have at least 16 characters and contain no dictionary words.', 'The organization provides an approved password manager.', 'Shared accounts are prohibited, unless there is no technical alternative and the CISO approves.']],
     ['Reviews', 'Access to critical systems is reviewed every quarter, to standard systems every six months, and privileged accounts every month. Access that is not used for 90 days is revoked.'],
     ['Leavers and movers', 'All access is revoked within 24 hours of an employee leaving. When a role changes, access is reviewed and adjusted within 5 business days.'],
@@ -586,9 +594,9 @@ drawRoad();
   <div class="sq-card">
     <p class="sq-n"></p>
     <div aria-live="polite">
-      <div class="sq-step" data-at="#plan" hidden><h2><span data-l="ar" lang="ar" dir="rtl">خطة 90 يوما</span><span data-l="en" lang="en" dir="ltr">The 90 day plan</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب في كل خانة ما ستعمله في ذلك الشهر، والنص الباهت فيها اقتراح يزول حين تكتب.</span><span data-l="en" lang="en" dir="ltr">Write in each box what you will do that month. The faint text is a suggestion and goes when you type.</span></p></div>
+      <div class="sq-step" data-at="#plan" hidden><h2><span data-l="ar" lang="ar" dir="rtl">خطة 90 يوما</span><span data-l="en" lang="en" dir="ltr">The 90-day plan</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب في كل خانة ما ستعمله في ذلك الشهر، والنص الباهت فيها اقتراح يزول حين تكتب.</span><span data-l="en" lang="en" dir="ltr">Write in each box what you will do that month. The faint text is a suggestion and goes when you type.</span></p></div>
       <div class="sq-step" data-at="#make-plan" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الخطة مكتوبة</span><span data-l="en" lang="en" dir="ltr">The plan</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط هنا فتجمع الخانات في صفحة واحدة تنسخها إلى مستندك.</span><span data-l="en" lang="en" dir="ltr">Press here and the boxes become one page that you copy into your own document.</span></p></div>
-      <div class="sq-step" data-at="#tab-people" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أصحاب المصلحة</span><span data-l="en" lang="en" dir="ltr">Stakeholders</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أضف من يعتمد عليهم برنامجك، فيظهر كل منهم في موضعه بحسب نفوذه واهتمامه.</span><span data-l="en" lang="en" dir="ltr">Add the people your programme depends on, and each one lands in the map by influence and interest.</span></p></div>
+      <div class="sq-step" data-at="#tab-people" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أصحاب المصلحة</span><span data-l="en" lang="en" dir="ltr">Stakeholders</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أضف من يعتمد عليهم برنامجك، فيظهر كل منهم في موضعه بحسب نفوذه واهتمامه.</span><span data-l="en" lang="en" dir="ltr">Add the people your program depends on, and each one lands in the map by influence and interest.</span></p></div>
       <div class="sq-step" data-at="#tab-road" hidden><h2><span data-l="ar" lang="ar" dir="rtl">خطة المبادرات</span><span data-l="en" lang="en" dir="ltr">Roadmap</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أدخل المبادرات وأولوية كل منها فترتب وحدها، وتحتها نقاط القوة والضعف والفرص والتهديدات.</span><span data-l="en" lang="en" dir="ltr">Enter the initiatives with their priority and the list sorts itself. The SWOT lists are below it.</span></p></div>
       <div class="sq-step" data-at="#tab-policy" hidden><h2><span data-l="ar" lang="ar" dir="rtl">مسودات السياسات</span><span data-l="en" lang="en" dir="ltr">Policy drafts</span></h2><p><span data-l="ar" lang="ar" dir="rtl">ست مسودات بالإنجليزية تختار منها وتكتب اسم مؤسستك ونطاق السياسة.</span><span data-l="en" lang="en" dir="ltr">Six drafts to choose from. Add the name of your organization and the scope.</span></p></div>
       <div class="sq-step" data-at="#tab-brief" hidden><h2><span data-l="ar" lang="ar" dir="rtl">موجز المجلس</span><span data-l="en" lang="en" dir="ltr">Board brief</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أدخل ما قسته في هذه المدة، ويأخذ الموجز أول ثلاث مبادرات من خطتك.</span><span data-l="en" lang="en" dir="ltr">Enter what you measured this period. The brief takes the first three initiatives from your roadmap.</span></p></div>

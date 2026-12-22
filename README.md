@@ -20,7 +20,7 @@ Five worksheets for whoever leads security in an organization. They run in the b
 | Worksheet | What you do in it | What comes out |
 |---|---|---|
 | 90 day plan | Fill twelve boxes: people, process, technology and governance over three months | One page with the boxes you filled |
-| Stakeholders | Enter each person with their influence, interest and where they stand today | A map in four quarters and a table |
+| Stakeholders | Enter each person with their influence, interest and where they stand today | A map in four parts and a table |
 | Roadmap | Enter initiatives with priority, due quarter and effort, and four SWOT lists | A list sorted by priority |
 | Policies | Choose one of six drafts and enter the organization, owner, scope and review cycle | A policy draft |
 | Board brief | Enter up to six figures, the top risks, the results and the request | A one page brief with the first three initiatives of the roadmap |
@@ -62,10 +62,10 @@ The whole tool is `docs/index.html`. The drafts are in the `DRAFTS` object near 
 
 CyberStrategy Workbench is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When boards or regulators start asking for a new figure, it is added to the brief here, and the chapter’s list of what to report is updated from it. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The book’s list of what to report to a board follows the brief here, and it grows whenever boards or regulators start asking for a new figure. It adds:
 
 - An exercise in ranking initiatives by risk before the budget is shared out (chapter 5, Principles of Security Engineering and Risk)
-- A one page brief that answers what a board asks: the risks, the results and the request (chapter 21, People, Culture and Workforce)
+- A one-page brief that answers what a board asks: the risks, the results and the request (chapter 21, People, Culture and Workforce)
 - The first 90 days of a new security leader, planned in four areas (chapter 21, People, Culture and Workforce)
 
 The [About page](https://siteq8.github.io/cyberstrategy-workbench/about/) shows where each of these lands in the book.
@@ -84,7 +84,7 @@ The [About page](https://siteq8.github.io/cyberstrategy-workbench/about/) shows 
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-إذا بدأت المجالس أو الجهات التنظيمية تسأل عن رقم جديد يضاف إلى ورقة الموجز هنا، ثم تعدل عليها قائمة ما يرفع إلى المجلس في الفصل.
+قائمة ما يرفع إلى المجلس في الكتاب هي بنود ورقة الموجز هنا، وتطول كلما سألت المجالس أو الجهات التنظيمية عن رقم جديد.
 
 - تمرين في ترتيب المبادرات بحسب الخطر قبل توزيع الميزانية (الفصل 3، إدارة المخاطر)
 - موجز من صفحة واحدة يجيب عن أسئلة المجلس: ما المخاطر، وما الذي أنجز، وما المطلوب (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
