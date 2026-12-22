@@ -62,7 +62,7 @@ The whole tool is `docs/index.html`. The drafts are in the `DRAFTS` object near 
 
 CyberStrategy Workbench is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The book’s list of what to report to a board follows the brief here, and it grows whenever boards or regulators start asking for a new figure. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Every new figure that boards or regulators start asking for goes onto the brief, and from there into what the book says about reporting to a board. It adds:
 
 - An exercise in ranking initiatives by risk before the budget is shared out (chapter 5, Principles of Security Engineering and Risk)
 - A one-page brief that answers what a board asks: the risks, the results and the request (chapter 21, People, Culture and Workforce)
@@ -84,7 +84,7 @@ The [About page](https://siteq8.github.io/cyberstrategy-workbench/about/) shows 
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-قائمة ما يرفع إلى المجلس في الكتاب هي بنود ورقة الموجز هنا، وتطول كلما سألت المجالس أو الجهات التنظيمية عن رقم جديد.
+يضاف كل رقم جديد تسأل عنه المجالس أو الجهات التنظيمية إلى ورقة الموجز، ومنها إلى كلام الكتاب عن تقرير المجلس.
 
 - تمرين في ترتيب المبادرات بحسب الخطر قبل توزيع الميزانية (الفصل 3، إدارة المخاطر)
 - موجز من صفحة واحدة يجيب عن أسئلة المجلس: ما المخاطر، وما الذي أنجز، وما المطلوب (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
