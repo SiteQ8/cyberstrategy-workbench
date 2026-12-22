@@ -23,7 +23,7 @@ Five worksheets for whoever leads security in an organization. They run in the b
 | Stakeholders | Enter each person with their influence, interest and where they stand today | A map in four parts and a table |
 | Roadmap | Enter initiatives with priority, due quarter and effort, and four SWOT lists | A list sorted by priority |
 | Policies | Choose one of six drafts and enter the organization, owner, scope and review cycle | A policy draft |
-| Board brief | Enter up to six figures, the top risks, the results and the request | A one page brief with the first three initiatives of the roadmap |
+| Board brief | Enter up to six figures, the top risks, the results and the request | A one-page brief with the first three initiatives of the roadmap |
 
 Everything that comes out is copied as text into your own document.
 
