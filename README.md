@@ -1,19 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="CyberStrategy Workbench">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> CyberStrategy Workbench
 
-# CyberStrategy Workbench
+<!-- film -->
+![Ten seconds of the workbench: the last box of the plan, an initiative marked critical that goes to the top, and the brief for the board that takes it over](docs/about/flow.gif)
 
-Five worksheets for whoever leads security in an organization. They run in the browser as one page, with nothing to install, and nothing you write is sent or saved.
+From your first 90 days in the job to the brief for the board.
 
-**[Open the workbench](https://siteq8.github.io/cyberstrategy-workbench/)**
+**[Open it](https://siteq8.github.io/cyberstrategy-workbench/)** | [How it works](https://siteq8.github.io/cyberstrategy-workbench/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
-<img src="docs/about/shot-en.webp" width="100%" alt="The 90-day plan: three months across, and people, process, technology and governance down">
+Five worksheets on one page in the browser. There is nothing to install, and nothing you write is sent or saved.
 
 ## The worksheets
 
@@ -56,41 +51,31 @@ The whole tool is `docs/index.html`. The drafts are in the `DRAFTS` object near 
 - The drafts are templates and no substitute for legal review.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-CyberStrategy Workbench is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+Chapter 21 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), says which head of security gets the budget: the one who brings the board a crosswalk, a notification register, the result of a resilience test and a plan for people. The brief is the page that goes on top of them.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Every new figure that boards or regulators start asking for goes onto the brief, and from there into what the book says about reporting to a board. It adds:
-
-- An exercise in ranking initiatives by risk before the budget is shared out (chapter 5, Principles of Security Engineering and Risk)
-- A one-page brief that answers what a board asks: the risks, the results and the request (chapter 21, People, Culture and Workforce)
-- The first 90 days of a new security leader, planned in four areas (chapter 21, People, Culture and Workforce)
-
-The [About page](https://siteq8.github.io/cyberstrategy-workbench/about/) shows where each of these lands in the book.
+CyberStrategy Workbench is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+من أول 90 يوما لك في المنصب إلى موجز مجلس الإدارة.
 
-خمس أوراق عمل لمن يقود أمن المعلومات في مؤسسته، من خطة أول 90 يوما إلى الموجز الذي يعرض على المجلس.
+**[افتحها](https://siteq8.github.io/cyberstrategy-workbench/)** | [شرحها](https://siteq8.github.io/cyberstrategy-workbench/about/ar/)
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+في فصل الحوكمة من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) أن تقرير المجلس يجيب عن أسئلة المجلس لا عن أسئلة الفنيين، ما أهم المخاطر وما الذي يحتاج إلى قرار أو مال، وعلى هذه الأسئلة رتبت ورقة الموجز.
 
-يضاف كل رقم جديد تسأل عنه المجالس أو الجهات التنظيمية إلى ورقة الموجز، ومنها إلى كلام الكتاب عن تقرير المجلس.
-
-- تمرين في ترتيب المبادرات بحسب الخطر قبل توزيع الميزانية (الفصل 3، إدارة المخاطر)
-- موجز من صفحة واحدة يجيب عن أسئلة المجلس: ما المخاطر، وما الذي أنجز، وما المطلوب (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- خطة الأيام التسعين الأولى لمن يتولى قيادة أمن المعلومات (الفصل 19، المسيرة المهنية في أمن المعلومات)
-
-في [صفحة عن الأداة](https://siteq8.github.io/cyberstrategy-workbench/about/ar/) موضع كل إضافة من فصول الكتاب.
+&rlm;CyberStrategy Workbench من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
